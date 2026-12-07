@@ -1,26 +1,207 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>SPEP LangON · 모바일 시안 (A안)</title>
-<link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>LangON 앱 프로토타입 · A안</title>
+  <link rel="icon" href="assets/splash/icon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
 </head>
-<body>
-<main id="stage">
-  <aside id="menu" aria-label="화면 목록">
-    <h1>LangON 모바일 시안 <small>A안 · 온보딩 → 샘플 체험 → 앱 진입</small></h1>
-    <ol id="menuList"></ol>
-    <p class="hint">화면 안의 버튼을 눌러 이어서 볼 수 있고, 목록에서 원하는 화면부터 시작할 수도 있습니다.</p>
-  </aside>
-  <div id="phoneWrap">
-    <div id="phone"><div id="screens"></div></div>
-    <button id="restart" type="button">처음부터 다시 보기</button>
-  </div>
-</main>
-<script src="app.js"></script>
+<body class="app">
+  <main class="stage">
+    <aside class="flow" aria-label="화면 흐름">
+      <div class="flow__brand">
+        <span class="flow__eyebrow">LANGON · MAIN FLOW · A안</span>
+        <h1 class="flow__title">첫 실행부터<br />샘플 레슨까지</h1>
+      </div>
+      <ol class="flow__list" id="flowList"></ol>
+      <div class="flow__actions">
+        <button class="flow__btn" id="restart" type="button">처음부터</button>
+        <button class="flow__btn" id="back" type="button">뒤로</button>
+      </div>
+      <p class="flow__hint">화면 안의 버튼과 선택지를 눌러 실제 앱처럼 진행할 수 있습니다. 왼쪽 목록에서 원하는 화면으로 바로 이동할 수도 있습니다.</p>
+    </aside>
+
+    <div class="phone" id="phone">
+      <div class="device" id="device">
+        <section class="scr" id="s-splash" data-screen="splash" data-auto="gate1" data-after="3.5" aria-label="스플래시">
+    <video class="vid" src="assets/splash/splash.mp4" muted playsinline preload="metadata" disablepictureinpicture></video>
+        </section>
+        <section class="scr" id="s-gate1" data-screen="gate1" data-auto="gate2" data-after="5.7" aria-label="게이트 · 소개 1/7">
+    <video class="vid" src="assets/gate/gate1.mp4" muted playsinline preload="metadata" disablepictureinpicture></video>
+    <button class="hot" type="button" data-go="q1" data-cta style="left:20px;top:670px;width:320px;height:56px" aria-label="시작하기"></button>
+        </section>
+        <section class="scr" id="s-gate2" data-screen="gate2" data-auto="gate3" data-after="5.2" aria-label="게이트 · 소개 2/7">
+    <video class="vid" src="assets/gate/gate2.mp4" muted playsinline preload="metadata" disablepictureinpicture></video>
+    <button class="hot" type="button" data-go="q1" data-cta style="left:20px;top:670px;width:320px;height:56px" aria-label="시작하기"></button>
+        </section>
+        <section class="scr" id="s-gate3" data-screen="gate3" data-auto="gate4" data-after="7.6" aria-label="게이트 · 소개 3/7">
+    <video class="vid" src="assets/gate/gate3.mp4" muted playsinline preload="metadata" disablepictureinpicture></video>
+    <button class="hot" type="button" data-go="q1" data-cta style="left:20px;top:670px;width:320px;height:56px" aria-label="시작하기"></button>
+        </section>
+        <section class="scr" id="s-gate4" data-screen="gate4" data-auto="gate5" data-after="7.2" aria-label="게이트 · 소개 4/7">
+    <video class="vid" src="assets/gate/gate4.mp4" muted playsinline preload="metadata" disablepictureinpicture></video>
+    <button class="hot" type="button" data-go="q1" data-cta style="left:20px;top:670px;width:320px;height:56px" aria-label="시작하기"></button>
+        </section>
+        <section class="scr" id="s-gate5" data-screen="gate5" data-auto="gate6" data-after="10.0" aria-label="게이트 · 소개 5/7">
+    <video class="vid" src="assets/gate/gate5.mp4" muted playsinline preload="metadata" disablepictureinpicture></video>
+    <button class="hot" type="button" data-go="q1" data-cta style="left:20px;top:670px;width:320px;height:56px" aria-label="시작하기"></button>
+        </section>
+        <section class="scr" id="s-gate6" data-screen="gate6" data-auto="gate7" data-after="3.2" aria-label="게이트 · 소개 6/7">
+    <video class="vid" src="assets/gate/gate6.mp4" muted playsinline preload="metadata" disablepictureinpicture></video>
+    <button class="hot" type="button" data-go="q1" data-cta style="left:20px;top:670px;width:320px;height:56px" aria-label="시작하기"></button>
+        </section>
+        <section class="scr" id="s-gate7" data-screen="gate7" aria-label="게이트 · 소개 7/7">
+    <video class="vid" src="assets/gate/gate7.mp4" muted playsinline preload="metadata" disablepictureinpicture></video>
+    <button class="hot" type="button" data-go="q1" data-cta style="left:20px;top:670px;width:320px;height:56px" aria-label="시작하기"></button>
+        </section>
+        <section class="scr" id="s-q1" data-screen="q1" aria-label="온보딩 Q1 · 목적">
+    <img class="bg" src="assets/q1/screen.png" alt="" draggable="false" >
+    <img class="st" data-show="q1:1" src="assets/q1/opt-1.png" alt="" draggable="false"  style="left:0;top:0;width:360px;height:780px">
+    <img class="st" data-show="q1:2" src="assets/q1/opt-2.png" alt="" draggable="false"  style="left:0;top:0;width:360px;height:780px">
+    <img class="st" data-show="q1:3" src="assets/q1/opt-3.png" alt="" draggable="false"  style="left:0;top:0;width:360px;height:780px">
+    <img class="st" data-show="q1:4" src="assets/q1/opt-4.png" alt="" draggable="false"  style="left:0;top:0;width:360px;height:780px">
+    <img class="st" data-show="q1:5" src="assets/q1/opt-5.png" alt="" draggable="false"  style="left:0;top:0;width:360px;height:780px">
+    <img class="st" src="assets/q1/cta-on.png" alt="" draggable="false" data-show-any="q1" style="left:16px;top:684px;width:328px;height:72px">
+    <button class="hot" type="button" data-opt data-group="q1" data-i="1" data-max="1" style="left:24px;top:252px;width:312px;height:60px" aria-label="선택지 1"></button>
+    <button class="hot" type="button" data-opt data-group="q1" data-i="2" data-max="1" style="left:24px;top:322px;width:312px;height:60px" aria-label="선택지 2"></button>
+    <button class="hot" type="button" data-opt data-group="q1" data-i="3" data-max="1" style="left:24px;top:392px;width:312px;height:60px" aria-label="선택지 3"></button>
+    <button class="hot" type="button" data-opt data-group="q1" data-i="4" data-max="1" style="left:24px;top:462px;width:312px;height:60px" aria-label="선택지 4"></button>
+    <button class="hot" type="button" data-opt data-group="q1" data-i="5" data-max="1" style="left:24px;top:532px;width:312px;height:60px" aria-label="선택지 5"></button>
+    <button class="hot" type="button" data-back="gate1" style="left:14px;top:48px;width:24px;height:24px" aria-label="뒤로"></button>
+    <button class="hot" type="button" data-go="q2" data-cta style="left:24px;top:692px;width:312px;height:56px" aria-label="다음"></button>
+        </section>
+        <section class="scr" id="s-q2" data-screen="q2" aria-label="온보딩 Q2 · 상황">
+    <img class="bg" src="assets/q2/screen.png" alt="" draggable="false" >
+    <img class="st" src="assets/q2/row-1.png" alt="" draggable="false" data-show="q2:1" style="left:16px;top:240px;width:328px;height:82px">
+    <img class="st" src="assets/q2/row-2.png" alt="" draggable="false" data-show="q2:2" style="left:16px;top:316px;width:328px;height:82px">
+    <img class="st" src="assets/q2/row-3.png" alt="" draggable="false" data-show="q2:3" style="left:16px;top:392px;width:328px;height:82px">
+    <img class="st" src="assets/q2/row-4.png" alt="" draggable="false" data-show="q2:4" style="left:16px;top:468px;width:328px;height:82px">
+    <img class="st" src="assets/q2/row-5.png" alt="" draggable="false" data-show="q2:5" style="left:16px;top:544px;width:328px;height:82px">
+    <div class="count" data-count="q2" data-max="2">0 / 2</div>
+    <img class="st" src="assets/q2/cta-on.png" alt="" draggable="false" data-show-any="q2" style="left:16px;top:684px;width:328px;height:72px">
+    <button class="hot" type="button" data-opt data-group="q2" data-i="1" data-max="2" style="left:24px;top:248px;width:312px;height:66px" aria-label="선택지 1"></button>
+    <button class="hot" type="button" data-opt data-group="q2" data-i="2" data-max="2" style="left:24px;top:324px;width:312px;height:66px" aria-label="선택지 2"></button>
+    <button class="hot" type="button" data-opt data-group="q2" data-i="3" data-max="2" style="left:24px;top:400px;width:312px;height:66px" aria-label="선택지 3"></button>
+    <button class="hot" type="button" data-opt data-group="q2" data-i="4" data-max="2" style="left:24px;top:476px;width:312px;height:66px" aria-label="선택지 4"></button>
+    <button class="hot" type="button" data-opt data-group="q2" data-i="5" data-max="2" style="left:24px;top:552px;width:312px;height:66px" aria-label="선택지 5"></button>
+    <button class="hot" type="button" data-back="q1" style="left:14px;top:48px;width:24px;height:24px" aria-label="뒤로"></button>
+    <button class="hot" type="button" data-go="q3" data-cta style="left:24px;top:692px;width:312px;height:56px" aria-label="다음"></button>
+        </section>
+        <section class="scr" id="s-q3" data-screen="q3" aria-label="온보딩 Q3 · 대화">
+    <img class="bg" src="assets/q3/screen.png" alt="" draggable="false" >
+    <div class="q3-chips">
+      <button class="q3-chip" type="button" data-opt data-group="q3" data-i="1" data-max="3"><span>미팅 진행하기</span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.2 7.4l2.6 2.6 5-5.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="q3-chip" type="button" data-opt data-group="q3" data-i="2" data-max="3"><span>일정 조율하기</span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.2 7.4l2.6 2.6 5-5.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="q3-chip" type="button" data-opt data-group="q3" data-i="3" data-max="3"><span>이슈 공유하기</span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.2 7.4l2.6 2.6 5-5.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="q3-chip" type="button" data-opt data-group="q3" data-i="4" data-max="3"><span>의견 조율하기</span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.2 7.4l2.6 2.6 5-5.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="q3-chip" type="button" data-opt data-group="q3" data-i="5" data-max="3"><span>프로젝트 진행 상황 보고하기</span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.2 7.4l2.6 2.6 5-5.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="q3-chip" type="button" data-opt data-group="q3" data-i="6" data-max="3"><span>확인/승인 요청하기</span><span class="ck"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.2 7.4l2.6 2.6 5-5.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    </div>
+    <div class="count" data-count="q3" data-max="3">0 / 3</div>
+    <button class="q3-cta" type="button" data-go="q4" data-cta data-ready="q3">다음</button>
+    <button class="hot" type="button" data-back="q2" style="left:14px;top:48px;width:24px;height:24px" aria-label="뒤로"></button>
+        </section>
+        <section class="scr" id="s-q4" data-screen="q4" aria-label="온보딩 Q4 · 톤">
+    <img class="bg" src="assets/q4/screen.png" alt="" draggable="false" >
+    <img class="st" src="assets/q4/opt-1.png" alt="" draggable="false" data-show="q4:1" style="left:0;top:0;width:360px;height:780px">
+    <img class="st" src="assets/q4/opt-2.png" alt="" draggable="false" data-show="q4:2" style="left:0;top:0;width:360px;height:780px">
+    <img class="st" src="assets/q4/opt-3.png" alt="" draggable="false" data-show="q4:3" style="left:0;top:0;width:360px;height:780px">
+    <img class="st" src="assets/q4/cta-on.png" alt="" draggable="false" data-show-any="q4" style="left:16px;top:684px;width:328px;height:72px">
+    <button class="hot" type="button" data-opt data-group="q4" data-i="1" data-max="1" style="left:24px;top:252px;width:100px;height:160px" aria-label="톤 1"></button>
+    <button class="hot" type="button" data-opt data-group="q4" data-i="2" data-max="1" style="left:130px;top:252px;width:100px;height:160px" aria-label="톤 2"></button>
+    <button class="hot" type="button" data-opt data-group="q4" data-i="3" data-max="1" style="left:236px;top:252px;width:100px;height:160px" aria-label="톤 3"></button>
+    <button class="hot" type="button" data-back="q3" style="left:14px;top:48px;width:24px;height:24px" aria-label="뒤로"></button>
+    <button class="hot" type="button" data-go="loading" data-cta style="left:24px;top:692px;width:312px;height:56px" aria-label="맞춤 코스 추천받기"></button>
+        </section>
+        <section class="scr" id="s-loading" data-screen="loading" data-auto="course" data-after="5.7" aria-label="코스 생성 로딩">
+    <video class="vid" src="assets/loading/loading.mp4" muted playsinline preload="metadata" disablepictureinpicture></video>
+        </section>
+        <section class="scr" id="s-course" data-screen="course" aria-label="추천 코스">
+    <img class="bg" src="assets/course/screen.png" alt="" draggable="false" >
+    <button class="hot" type="button" data-go="signup" data-cta style="left:24px;top:692px;width:312px;height:56px" aria-label="이 코스로 시작하기"></button>
+        </section>
+        <section class="scr" id="s-signup" data-screen="signup" aria-label="회원가입 수단">
+    <img class="bg" src="assets/signup/screen.png" alt="" draggable="false" >
+    <button class="hot" type="button" data-back="course" style="left:14px;top:48px;width:24px;height:24px" aria-label="뒤로"></button>
+    <button class="hot" type="button" data-go="terms" style="left:24px;top:344px;width:312px;height:52px" aria-label="구글로 시작하기"></button>
+    <button class="hot" type="button" data-go="terms" style="left:24px;top:406px;width:312px;height:52px" aria-label="Apple로 시작하기"></button>
+    <button class="hot" type="button" data-go="terms" style="left:0px;top:508px;width:360px;height:28px" aria-label="이메일로 시작하기"></button>
+        </section>
+        <section class="scr" id="s-terms" data-screen="terms" aria-label="약관 동의">
+    <img class="bg" src="assets/terms/screen.png" alt="" draggable="false" >
+    <img class="st" src="assets/terms/row-1.png" alt="" draggable="false" data-show="terms:1" style="left:16px;top:437px;width:328px;height:46px">
+    <img class="st" src="assets/terms/row-2.png" alt="" draggable="false" data-show="terms:2" style="left:16px;top:479px;width:328px;height:46px">
+    <img class="st" src="assets/terms/row-3.png" alt="" draggable="false" data-show="terms:3" style="left:16px;top:521px;width:328px;height:46px">
+    <img class="st" src="assets/terms/row-4.png" alt="" draggable="false" data-show="terms:4" style="left:16px;top:563px;width:328px;height:46px">
+    <img class="st" src="assets/terms/row-5.png" alt="" draggable="false" data-show="terms:5" style="left:16px;top:605px;width:328px;height:46px">
+    <img class="st" src="assets/terms/all.png" alt="" draggable="false" data-show-all="terms" style="left:16px;top:366px;width:328px;height:72px">
+    <img class="st" src="assets/terms/cta-on.png" alt="" draggable="false" data-show-need="terms:1,2,3" style="left:16px;top:674px;width:328px;height:72px">
+    <button class="hot" type="button" data-all data-group="terms" style="left:24px;top:374px;width:312px;height:56px" aria-label="전체 동의하기"></button>
+    <button class="hot" type="button" data-term data-group="terms" data-i="1" style="left:24px;top:441px;width:278px;height:38px" aria-label="약관 1"></button>
+    <button class="hot" type="button" data-term data-group="terms" data-i="2" style="left:24px;top:483px;width:278px;height:38px" aria-label="약관 2"></button>
+    <button class="hot" type="button" data-term data-group="terms" data-i="3" style="left:24px;top:525px;width:278px;height:38px" aria-label="약관 3"></button>
+    <button class="hot" type="button" data-term data-group="terms" data-i="4" style="left:24px;top:567px;width:278px;height:38px" aria-label="약관 4"></button>
+    <button class="hot" type="button" data-term data-group="terms" data-i="5" style="left:24px;top:609px;width:278px;height:38px" aria-label="약관 5"></button>
+    <button class="hot" type="button" data-go="lesson" data-cta data-need="terms:1,2,3" style="left:24px;top:682px;width:312px;height:56px" aria-label="동의하고 계속하기"></button>
+        </section>
+        <section class="scr" id="s-lesson" data-screen="lesson" aria-label="샘플 체험 안내">
+    <img class="bg" src="assets/lesson/screen.png" alt="" draggable="false" >
+    <button class="hot" type="button" data-go="chat" data-cta style="left:24px;top:682px;width:312px;height:56px" aria-label="시작하기"></button>
+        </section>
+        <section class="scr" id="s-chat" data-screen="chat" aria-label="샘플 가이드챗">
+    <img class="bg" src="assets/chat/screen.png" alt="" draggable="false" >
+    <button class="hot" type="button" data-back="lesson" style="left:16px;top:64px;width:36px;height:36px" aria-label="뒤로"></button>
+    <button class="hot" type="button" data-go="flash" data-cta style="left:16px;top:700px;width:328px;height:56px" aria-label="다음"></button>
+        </section>
+        <section class="scr" id="s-flash" data-screen="flash" aria-label="샘플 플래시카드">
+    <img class="bg" src="assets/flash/screen.png" alt="" draggable="false" >
+    <button class="hot" type="button" data-back="chat" style="left:16px;top:64px;width:36px;height:36px" aria-label="뒤로"></button>
+    <button class="hot" type="button" data-go="sentence" data-cta style="left:16px;top:700px;width:328px;height:56px" aria-label="다음"></button>
+        </section>
+        <section class="scr" id="s-sentence" data-screen="sentence" aria-label="샘플 센텐스빌딩">
+    <img class="bg" src="assets/sentence/screen.png" alt="" draggable="false" >
+    <button class="hot" type="button" data-back="flash" style="left:16px;top:64px;width:36px;height:36px" aria-label="뒤로"></button>
+    <button class="hot" type="button" data-go="reframe" data-cta style="left:16px;top:700px;width:328px;height:56px" aria-label="다음"></button>
+        </section>
+        <section class="scr" id="s-reframe" data-screen="reframe" aria-label="샘플 리프레이징">
+    <img class="bg" src="assets/reframe/screen.png" alt="" draggable="false" >
+    <button class="hot" type="button" data-back="sentence" style="left:16px;top:64px;width:36px;height:36px" aria-label="뒤로"></button>
+    <button class="hot" type="button" data-go="summary" data-cta style="left:16px;top:700px;width:328px;height:56px" aria-label="다음"></button>
+        </section>
+        <section class="scr" id="s-summary" data-screen="summary" aria-label="샘플 학습 요약">
+    <img class="bg" src="assets/summary/screen.png" alt="" draggable="false" >
+    <button class="hot" type="button" data-back="reframe" style="left:16px;top:64px;width:36px;height:36px" aria-label="뒤로"></button>
+    <button class="hot" type="button" data-go="done" data-cta style="left:16px;top:700px;width:328px;height:56px" aria-label="완료하기"></button>
+        </section>
+        <section class="scr" id="s-done" data-screen="done" aria-label="샘플 체험 요약 완료">
+    <video class="vid" src="assets/done/done.mp4" muted playsinline preload="metadata" disablepictureinpicture></video>
+    <button class="hot" type="button" data-go="plan" data-cta style="left:16px;top:648px;width:328px;height:56px" aria-label="다음 레슨 시작하기"></button>
+    <button class="hot" type="button" data-go="home" style="left:16px;top:716px;width:328px;height:48px" aria-label="오늘은 여기까지"></button>
+        </section>
+        <section class="scr" id="s-plan" data-screen="plan" aria-label="요금제 선택">
+    <img class="bg" src="assets/plan/screen.png" alt="" draggable="false" >
+    <button class="hot" type="button" data-go="home" style="left:308px;top:54px;width:36px;height:36px" aria-label="닫기"></button>
+    <button class="hot" type="button" data-go="paid" data-cta style="left:16px;top:628px;width:328px;height:56px" aria-label="구독하기"></button>
+        </section>
+        <section class="scr" id="s-paid" data-screen="paid" aria-label="결제 완료 안내">
+    <img class="bg" src="assets/paid/screen.png" alt="" draggable="false" >
+    <button class="hot" type="button" data-go="home" data-cta style="left:16px;top:670px;width:328px;height:56px" aria-label="이어서 학습하기"></button>
+        </section>
+        <section class="scr" id="s-home" data-screen="home" aria-label="앱 진입 · LEARN 메인">
+    <img class="bg" src="assets/home/screen.png" alt="" draggable="false" >
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
